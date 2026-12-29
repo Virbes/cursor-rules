@@ -1,0 +1,23 @@
+---
+description: PHP import grouping conventions
+globs: **/*.php
+alwaysApply: false
+---
+
+# PHP import order
+
+Split `use` statements into blocks separated by a blank line, and do NOT sort
+alphabetically (Pint `ordered_imports` is disabled):
+
+1. Framework / third-party vendors (`Illuminate\`, `Inertia\`, `Symfony\`, `Spatie\`, ...)
+2. Team domain code under `App\Modules\` (and related `Database\` classes)
+3. Any other `App\*` (e.g. `App\Http\Controllers\Controller`, `App\Models\Team`)
+
+```php
+use Inertia\Inertia;
+use Illuminate\Http\RedirectResponse;
+
+use function count, in_array;
+
+use App\Http\Controllers\Controller;
+```

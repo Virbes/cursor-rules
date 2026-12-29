@@ -1,0 +1,11 @@
+---
+description: PHP comment and docblock conventions
+globs: **/*.php
+alwaysApply: false
+---
+
+# PHP comments
+
+- Keep only comments that add real value, such as business rules or non-obvious logic.
+- Remove noise such as `@return array<string, mixed>`, `@param array<string, mixed>`,
+  `@use HasFactory<...>`, and generic docblocks on typed relation methods.

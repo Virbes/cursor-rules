@@ -1,0 +1,33 @@
+---
+description: PHP use statement grouping order (framework, modules, base controller)
+globs: **/*.php
+alwaysApply: false
+---
+
+# PHP import order
+
+When adding or editing `use` statements in PHP files, **do not** sort all imports alphabetically in a single block.
+
+Group imports with a blank line between groups, in this order:
+
+1. **Framework / vendor** — `Inertia\*`, `Illuminate\*`, and other third-party packages
+2. **Application modules** — `App\Modules\*` (module-related imports for the file)
+3. **Base controller** — `App\Http\Controllers\Controller` last
+
+Within each group, keep a logical order (related classes together); alphabetical order inside a group is optional.
+
+Example:
+
+```php
+use Inertia\Inertia;
+use Inertia\Response;
+use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+
+use App\Modules\User\Models\User;
+use App\Modules\Payment\Models\Payment;
+
+use App\Http\Controllers\Controller;
+```
+
+Project `pint.json` disables `ordered_imports` so Laravel Pint will not rewrite this layout on save or in CI.

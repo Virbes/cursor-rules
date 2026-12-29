@@ -1,0 +1,9 @@
+---
+description: PHP type declaration conventions
+globs: **/*.php
+alwaysApply: false
+---
+
+# PHP typing
+
+Always declare explicit parameter and return types.
